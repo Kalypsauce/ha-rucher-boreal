@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Rucher Boréal",
+        "description": "Create a read-only API key in Rucher Boréal under Settings → AI and API (areas: sensors and missions), then paste it here. API keys require a paid plan.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Starts with rb_live_"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Rucher Boréal needs a new API key",
+        "description": "The current key was rejected (revoked, expired or AI access switched off). Paste a new key from the same account.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_key_format": "This does not look like a Rucher Boréal key (rb_live_ followed by 43 characters).",
+      "invalid_auth": "The key was rejected. It may be wrong, revoked or expired.",
+      "access_disabled": "AI access is switched off for this account in Rucher Boréal.",
+      "plan_required": "A paid plan is required to use API keys.",
+      "rate_limited": "Too many requests. Try again in a minute.",
+      "service_disabled": "The Rucher Boréal API is temporarily disabled.",
+      "cannot_connect": "Cannot reach Rucher Boréal.",
+      "no_apiaries": "This key does not give access to any apiary. Check its apiaries and areas.",
+      "unknown": "Unexpected error. See the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This account (same apiaries) is already configured.",
+      "reauth_successful": "The new key was saved.",
+      "wrong_account": "This key belongs to another account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Rucher Boréal options",
+        "description": "The server allows 2000 calls per day per key. If you have many apiaries the interval is raised automatically.",
+        "data": {
+          "scan_interval": "Update interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": { "name": "Connection" },
+      "link": { "name": "Link" }
+    },
+    "calendar": {
+      "missions": { "name": "Missions" }
+    },
+    "sensor": {
+      "avg_temperature": { "name": "Average temperature" },
+      "avg_humidity": { "name": "Average humidity" },
+      "hive_count": { "name": "Hives" },
+      "open_missions_today": { "name": "Open missions today" },
+      "gateways_online": { "name": "Gateways online" },
+      "battery_voltage": { "name": "Battery voltage" },
+      "battery_level": { "name": "Battery" },
+      "signal": { "name": "Signal" },
+      "nodes_heard": { "name": "Nodes heard" },
+      "last_seen": { "name": "Last seen" },
+      "temperature": { "name": "Temperature" },
+      "humidity": { "name": "Humidity" },
+      "rssi": { "name": "RSSI" }
+    }
+  },
+  "exceptions": {
+    "auth_invalid": { "message": "The Rucher Boréal API key was rejected." },
+    "auth_expired": { "message": "The Rucher Boréal API key has expired." },
+    "access_disabled": { "message": "AI access is switched off for this Rucher Boréal account." },
+    "no_permission": { "message": "This API key no longer has any permission." },
+    "plan_required": { "message": "A paid Rucher Boréal plan is required." },
+    "rate_limited": { "message": "Rucher Boréal rate limit reached; the last data is kept." },
+    "service_disabled": { "message": "The Rucher Boréal API is temporarily disabled." },
+    "cannot_connect": { "message": "Cannot reach Rucher Boréal." },
+    "unknown": { "message": "Unexpected Rucher Boréal error: {error}" }
+  },
+  "issues": {
+    "plan_required": {
+      "title": "Paid Rucher Boréal plan required",
+      "description": "None of your apiaries belongs to a paid plan, so the API key cannot read data. Upgrade the plan in Rucher Boréal; the integration will recover on its own."
+    }
+  }
+}

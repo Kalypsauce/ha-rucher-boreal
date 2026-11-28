@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+config/
+.vscode/
+.idea/
+.env
+.env*
+*.log
+secrets.yaml

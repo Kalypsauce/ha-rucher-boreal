@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connecter Rucher Boréal",
+        "description": "Créez une clé API en lecture seule dans Rucher Boréal, sous Paramètres → IA et API (zones : capteurs et missions), puis collez-la ici. Les clés API exigent un abonnement payant.",
+        "data": {
+          "api_key": "Clé API"
+        },
+        "data_description": {
+          "api_key": "Commence par rb_live_"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Rucher Boréal a besoin d'une nouvelle clé API",
+        "description": "La clé actuelle a été refusée (révoquée, expirée ou accès IA désactivé). Collez une nouvelle clé du même compte.",
+        "data": {
+          "api_key": "Clé API"
+        }
+      }
+    },
+    "error": {
+      "invalid_key_format": "Ça ne ressemble pas à une clé Rucher Boréal (rb_live_ suivi de 43 caractères).",
+      "invalid_auth": "La clé a été refusée. Elle est peut-être erronée, révoquée ou expirée.",
+      "access_disabled": "L'accès IA est désactivé pour ce compte dans Rucher Boréal.",
+      "plan_required": "Un abonnement payant est requis pour utiliser les clés API.",
+      "rate_limited": "Trop de requêtes. Réessayez dans une minute.",
+      "service_disabled": "L'API de Rucher Boréal est temporairement désactivée.",
+      "cannot_connect": "Impossible de joindre Rucher Boréal.",
+      "no_apiaries": "Cette clé ne donne accès à aucun rucher. Vérifiez ses ruchers et ses zones.",
+      "unknown": "Erreur inattendue. Consultez le journal de Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Ce compte (mêmes ruchers) est déjà configuré.",
+      "reauth_successful": "La nouvelle clé a été enregistrée.",
+      "wrong_account": "Cette clé appartient à un autre compte."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options de Rucher Boréal",
+        "description": "Le serveur permet 2000 appels par jour par clé. Avec beaucoup de ruchers, l'intervalle est augmenté automatiquement.",
+        "data": {
+          "scan_interval": "Intervalle de mise à jour (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connectivity": { "name": "Connexion" },
+      "link": { "name": "Liaison" }
+    },
+    "calendar": {
+      "missions": { "name": "Missions" }
+    },
+    "sensor": {
+      "avg_temperature": { "name": "Température moyenne" },
+      "avg_humidity": { "name": "Humidité moyenne" },
+      "hive_count": { "name": "Ruches" },
+      "open_missions_today": { "name": "Missions ouvertes aujourd'hui" },
+      "gateways_online": { "name": "Passerelles en ligne" },
+      "battery_voltage": { "name": "Tension de la batterie" },
+      "battery_level": { "name": "Batterie" },
+      "signal": { "name": "Signal" },
+      "nodes_heard": { "name": "Capteurs entendus" },
+      "last_seen": { "name": "Dernière communication" },
+      "temperature": { "name": "Température" },
+      "humidity": { "name": "Humidité" },
+      "rssi": { "name": "RSSI" }
+    }
+  },
+  "exceptions": {
+    "auth_invalid": { "message": "La clé API Rucher Boréal a été refusée." },
+    "auth_expired": { "message": "La clé API Rucher Boréal a expiré." },
+    "access_disabled": { "message": "Accès IA désactivé pour ce compte Rucher Boréal." },
+    "no_permission": { "message": "Cette clé API n'a plus aucune permission." },
+    "plan_required": { "message": "Abonnement payant requis." },
+    "rate_limited": { "message": "Limite de requêtes de Rucher Boréal atteinte; les dernières données sont conservées." },
+    "service_disabled": { "message": "L'API de Rucher Boréal est temporairement désactivée." },
+    "cannot_connect": { "message": "Impossible de joindre Rucher Boréal." },
+    "unknown": { "message": "Erreur inattendue de Rucher Boréal : {error}" }
+  },
+  "issues": {
+    "plan_required": {
+      "title": "Abonnement payant Rucher Boréal requis",
+      "description": "Aucun de vos ruchers n'est rattaché à un abonnement payant : la clé API ne peut donc pas lire les données. Passez à un plan payant dans Rucher Boréal; l'intégration reprendra d'elle-même."
+    }
+  }
+}

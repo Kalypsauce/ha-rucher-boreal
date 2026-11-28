@@ -1,0 +1,12 @@
+{
+  "domain": "rucher_boreal",
+  "name": "Rucher Boréal",
+  "codeowners": ["@Kalypsauce"],
+  "config_flow": true,
+  "documentation": "https://github.com/Kalypsauce/ha-rucher-boreal",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Kalypsauce/ha-rucher-boreal/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
