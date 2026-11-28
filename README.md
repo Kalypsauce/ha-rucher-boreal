@@ -42,7 +42,7 @@ L'adresse du serveur (`https://rucherboreal.com/api/mcp`) n'est pas configurable
 
 ### Limites d'appels
 
-Le serveur limite chaque clé à **60 appels par minute et 2000 par jour**. L'intégration ménage ce budget : un seul appel par rucher à chaque mise à jour (la liste des appareils contient déjà les dernières lectures), les missions toutes les 30 minutes, la liste des ruchers toutes les 6 heures. Si vous avez beaucoup de ruchers, l'intervalle réel est augmenté automatiquement pour rester sous environ 1500 appels par jour (un avertissement est écrit dans le journal). Si la limite est atteinte, les dernières données sont conservées jusqu'à la prochaine mise à jour réussie.
+Le serveur limite chaque clé à **60 appels par minute et 2000 par jour**. L'intégration ménage ce budget : un seul appel par rucher à chaque mise à jour (la liste des appareils contient déjà les dernières lectures), les missions toutes les 30 minutes, la liste des ruchers toutes les heures (un nouveau rucher apparaît en moins d'une heure). Si vous avez beaucoup de ruchers, l'intervalle réel est augmenté automatiquement pour rester sous environ 1500 appels par jour (un avertissement est écrit dans le journal). Si la limite est atteinte, les dernières données sont conservées jusqu'à la prochaine mise à jour réussie.
 
 Si la clé est révoquée, expirée ou si l'accès IA est désactivé, Home Assistant vous demande une nouvelle clé (réauthentification). Si aucun de vos ruchers n'a d'abonnement payant, une réparation « Abonnement payant requis » s'affiche.
 
@@ -109,7 +109,7 @@ The server address (`https://rucherboreal.com/api/mcp`) is not configurable: the
 
 ### Rate limits
 
-The server allows **60 calls per minute and 2000 per day** per key. The integration budgets them: one call per apiary per update (the device list already carries the latest readings), missions every 30 minutes, the apiary list every 6 hours. With many apiaries the effective interval is raised automatically to stay under about 1500 calls per day (a warning is logged). When the limit is hit the last data is kept until the next successful update.
+The server allows **60 calls per minute and 2000 per day** per key. The integration budgets them: one call per apiary per update (the device list already carries the latest readings), missions every 30 minutes, the apiary list every hour (a new apiary shows up within the hour). With many apiaries the effective interval is raised automatically to stay under about 1500 calls per day (a warning is logged). When the limit is hit the last data is kept until the next successful update.
 
 A revoked or expired key, or AI access switched off, triggers a reauthentication request. If none of your apiaries is on a paid plan a "Paid plan required" repair issue is raised.
 

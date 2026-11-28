@@ -11,6 +11,7 @@ import math
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from .const import (
+    APIARIES_REFRESH,
     DAILY_CALL_BUDGET,
     DEFAULT_EVENT_MINUTES,
     MAX_SCAN_INTERVAL_MIN,
@@ -207,7 +208,7 @@ def estimate_daily_calls(
     interval_min: int,
     sensor_apiaries: int,
     mission_apiaries: int,
-    apiaries_refresh_hours: int = 6,
+    apiaries_refresh_hours: float = APIARIES_REFRESH.total_seconds() / 3600,
     missions_refresh_min: int = 30,
     mission_pages: int = 1,
 ) -> int:

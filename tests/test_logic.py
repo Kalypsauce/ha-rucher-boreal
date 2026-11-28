@@ -188,16 +188,16 @@ def test_description_french_and_english() -> None:
 
 
 def test_estimate_daily_calls_single_apiary() -> None:
-    # 144 polls + 48 mission refreshes + 4 apiary refreshes
-    assert logic.estimate_daily_calls(interval_min=10, sensor_apiaries=1, mission_apiaries=1) == 196
+    # 144 polls + 48 mission refreshes + 24 apiary refreshes (hourly)
+    assert logic.estimate_daily_calls(interval_min=10, sensor_apiaries=1, mission_apiaries=1) == 216
 
 
 def test_effective_interval_unchanged_when_within_budget() -> None:
-    assert logic.effective_scan_interval(10, sensor_apiaries=5, mission_apiaries=5) == 10  # 964 calls / day
+    assert logic.effective_scan_interval(10, sensor_apiaries=5, mission_apiaries=5) == 10  # 984 calls / day
 
 
 def test_effective_interval_raised_for_many_apiaries() -> None:
-    # 10 apiaries at 10 min = 1924 calls / day: raised to 15 min (1444 calls / day)
+    # 10 apiaries at 10 min = 1944 calls / day: raised to 15 min (1464 calls / day)
     interval = logic.effective_scan_interval(10, sensor_apiaries=10, mission_apiaries=10)
     assert interval == 15
     assert logic.estimate_daily_calls(interval_min=interval, sensor_apiaries=10, mission_apiaries=10) < 1500

@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "rucher_boreal"
-INTEGRATION_VERSION: Final = "0.1.1"
+INTEGRATION_VERSION: Final = "0.1.2"
 
 CONF_API_KEY: Final = "api_key"
 CONF_APIARY_IDS: Final = "apiary_ids"
@@ -32,7 +32,7 @@ DEFAULT_SCAN_INTERVAL_MIN: Final = 10
 MIN_SCAN_INTERVAL_MIN: Final = 5
 MAX_SCAN_INTERVAL_MIN: Final = 120
 DAILY_CALL_BUDGET: Final = 1500  # stay below the 2000 / day hard limit with margin
-APIARIES_REFRESH: Final = timedelta(hours=6)
+APIARIES_REFRESH: Final = timedelta(hours=1)
 MISSIONS_REFRESH: Final = timedelta(minutes=30)
 
 # Readings older than this are not used for averages and make the sensor unavailable.

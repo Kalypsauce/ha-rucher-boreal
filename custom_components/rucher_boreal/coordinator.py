@@ -1,7 +1,7 @@
 """Data coordinator of the Rucher Boréal integration.
 
 One coordinator polls the cloud with a strict call budget (server limit: 60 calls / minute, 2000 / day per key):
-- `list_apiaries` at setup and every 6 h;
+- `list_apiaries` at setup and every hour (new apiaries show up within the hour);
 - `list_devices` per apiary on every poll (nodes already carry their latest T / H and hive);
 - `list_missions` per apiary every 30 min (calendar window today - 7 days .. today + 60 days, paged).
 Areas the key was not granted (`AREA_NOT_ALLOWED`) are skipped for the rest of the entry's life. The effective poll
