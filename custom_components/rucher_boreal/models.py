@@ -67,9 +67,13 @@ def clean_text(value: Any, max_length: int = MAX_TEXT_LENGTH) -> str | None:
 def _untrusted_text(row: dict[str, Any], key: str) -> str | None:
     """User-written text (`untrusted` object on the server): display-only, always sanitised."""
     untrusted = row.get("untrusted")
-    if isinstance(untrusted, dict):
-        return clean_text(untrusted.get(key))
-    return None
+    if not isinstance(untrusted, dict):
+        return None
+    value = untrusted.get(key)
+    # The server sends `{"text": "...", "truncated": bool}` (lib/mcp/sanitize.ts SanitizedText); a bare string is accepted too.
+    if isinstance(value, dict):
+        value = value.get("text")
+    return clean_text(value)
 
 
 @dataclass(frozen=True, slots=True)
